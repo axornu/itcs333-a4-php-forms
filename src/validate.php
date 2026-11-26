@@ -23,11 +23,8 @@ function validate_email(string $v): bool
 
 function validate_length(string $v, int $min, int $max): bool
 {
-    if(empty($v))
-        return false;
-
-    $len=strlen($v);
-    if($len<$min || $len>$max){
+  $len = strlen($v);
+    if ($len < $min || $len > $max) {
         return false;
     }
     return true;

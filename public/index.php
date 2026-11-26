@@ -12,8 +12,45 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/../src/validate.php';
+$name="";
+$email="";
+$message="";
+$nameE="";
+$emailE="";
+$messageE="";
 
-// TODO: implement the form handling here.
+if($_SERVER['REQUEST_METHOD']=='POST'){
+  if(isset($_POST['name']))
+    $name=$_POST['name'];
+
+  if(isset($_POST['email']))
+    $email=$_POST['email'];
+
+  if(isset($_POST['message']))
+    $message=$_POST['message']; 
+
+  if(!validate_required($name))
+    $nameE='Name is required.';
+  elseif(!validate_length($name,2,60))
+    $nameE="Name must be between 2 and 60 characters.";
+
+  if (!validate_required($email)){
+    $emailE='Email is required.';
+  }
+  elseif(!validate_email($email))
+    $emailE="Invalid email address";
+
+if(!validate_required($message))
+  $messageE='Message is required.';
+elseif(!validate_length($message,10,1000))
+    $messageE="Message must be between 10 and 1000 characters.";
+if($nameE==''&& $emailE== '' && $messageE==''){
+  header('Location: index.php');
+  exit();
+}
+
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,11 +60,17 @@ require_once __DIR__ . '/../src/validate.php';
 </head>
 <body>
   <h1>Contact Us</h1>
-  <!-- TODO: render the form, inline errors, and repopulated values -->
+  
   <form method="post" action="index.php">
-    <label>Name <input type="text" name="name"></label><br>
-    <label>Email <input type="email" name="email"></label><br>
-    <label>Message <textarea name="message"></textarea></label><br>
+    <label>Name <input type="text" name="name" value="<?php echo htmlspecialchars($name); ?>" ></label><br>
+    <?php if (!empty($nameE))
+    echo htmlspecialchars($nameE) .'<br>'; ?>
+    <label>Email <input type="email" name="email" value="<?php echo htmlspecialchars($email); ?>"></label><br>
+    <?php if (!empty($emailE))
+    echo htmlspecialchars($emailE) .'<br>'; ?>
+    <label>Message <textarea name="message"><?php echo htmlspecialchars($message); ?></textarea></label><br>
+     <?php if (!empty($messageE))
+     echo htmlspecialchars($messageE) .'<br>'; ?>
     <button type="submit">Send</button>
   </form>
 </body>
