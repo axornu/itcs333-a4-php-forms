@@ -15,12 +15,20 @@ function validate_required(string $v): bool
 
 function validate_email(string $v): bool
 {
-    // TODO: return true when $v is a valid email address
-    return false;
+    if(empty($v)){
+        return false;
+    }
+    return preg_match("/^[^@\s]+@[^@\s]+\.[^@\s]+$/",$v)===1;
 }
 
 function validate_length(string $v, int $min, int $max): bool
 {
-    // TODO: return true when mb_strlen($v) is within [$min, $max]
-    return false;
+    if(empty($v))
+        return false;
+
+    $len=strlen($v);
+    if($len<$min || $len>$max){
+        return false;
+    }
+    return true;
 }
