@@ -8,7 +8,8 @@ declare(strict_types=1);
 
 function validate_required(string $v): bool
 {
-    // TODO: return true when $v is not empty after trimming
+    if(!empty($v))
+        return true;
     return false;
 }
 
