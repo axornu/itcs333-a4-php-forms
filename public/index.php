@@ -45,7 +45,7 @@ if(!validate_required($message))
 elseif(!validate_length($message,10,1000))
     $messageE="Message must be between 10 and 1000 characters.";
 if($nameE==''&& $emailE== '' && $messageE==''){
-  header('Location: index.php');
+  header('Location: index.php?success=1');
   exit();
 }
 
@@ -60,6 +60,8 @@ if($nameE==''&& $emailE== '' && $messageE==''){
 </head>
 <body>
   <h1>Contact Us</h1>
+  <?php if (isset($_GET['success']))
+    echo 'Message sent successfully.<br>'; ?>
   
   <form method="post" action="index.php">
     <label>Name <input type="text" name="name" value="<?php echo htmlspecialchars($name); ?>" ></label><br>
